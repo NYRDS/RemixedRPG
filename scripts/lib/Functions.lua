@@ -43,7 +43,7 @@ RPG = {
 
     Objects = {
         Ui = {
-            WndInfoItem = luajava.bindClass("com.watabou.pixeldungeon.windows.WndInfoItem"),
+            -- WndInfoItem moved to lua (engine r6b); the stale bind died at load
             DCellListener = luajava.bindClass("com.watabou.pixeldungeon.scenes.DefaultCellListener"),
             WndBag = "com.watabou.pixeldungeon.windows.WndBag",
             WndImageMessage = "com.watabou.pixeldungeon.windows.WndTitledMessage"
