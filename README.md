@@ -18,7 +18,7 @@ maintained here by NYRDS.
 
 ```bash
 bash ../../mod_compat_sweep.sh
-TARGETS=remixed_rpg bash /path/to/remixed-dungeon/tools/mod_levels_test.sh
+TARGETS=Remixed_RPG bash /path/to/remixed-dungeon/tools/mod_levels_test.sh
 ```
 
 ## Directory structure
