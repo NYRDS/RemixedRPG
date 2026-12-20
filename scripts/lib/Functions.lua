@@ -337,9 +337,9 @@ RPG = {
 
         local hero = RPD.Dungeon.hero
         local WndBag = RPG.Objects.Ui.WndBag
-        local listener = luajava.createProxy("com.watabou.pixeldungeon.windows.WndBag$Listener", {
+        local listener = luajava.newInstance("com.nyrds.pixeldungeon.windows.LuaWndBagListener",
 
-            onSelect = function(item, selector)
+            function(item, selector)
                 if item ~= nil then
                     local itemEK = item:getEntityKind()
                     local check = string.sub(itemEK, 0, 8)
@@ -354,7 +354,7 @@ RPG = {
 
                     end
                 end
-            end })
+            end)
 
         RPD.GameScene:selectItem(hero, listener, mode, title)
     end,
@@ -368,8 +368,8 @@ RPG = {
         local WndBag = RPG.Objects.Ui.WndBag
         local finalGroup = smithy.finalMaterials[index]
 
-        local listener = luajava.createProxy("com.watabou.pixeldungeon.windows.WndBag$Listener", {
-            onSelect = function(item, selector)
+        local listener = luajava.newInstance("com.nyrds.pixeldungeon.windows.LuaWndBagListener",
+            function(item, selector)
                 if item ~= nil then
                     local itemEK = item:getEntityKind()
 
@@ -425,7 +425,7 @@ RPG = {
 
                     Add.smithChooseMaterials(smithy.chooseMaterials)
                 end
-            end })
+            end)
 
         RPD.GameScene:selectItem(hero, listener, mode, title)
     end,

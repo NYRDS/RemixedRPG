@@ -45,11 +45,11 @@ TARGETS=Remixed_RPG bash /path/to/remixed-dungeon/tools/mod_levels_test.sh
 ## Engine integration notes
 
 - Item selection dialogs (`Functions.selectAmmo` / `selectItemForSmithing`)
-  build `WndBag$Listener` via `luajava.createProxy` — **works**: the luaj
-  fork re-added createProxy (verified live 2026-12-20 with a proxy round-trip
-  on the headless webserver). The Oct-2026 "migrate to itemSelector"
-  migration lives on the parked branch `parked-migration-e33ea8f` and was
-  never needed; do not resurrect it without re-verifying the fork.
+  wrap the lua closure with `luajava.newInstance(LuaWndBagListener,
+  function(item, selector) ... end)` — the engine's `@LuaInterface` bridge
+  class. **`luajava.createProxy` is gone on every platform** (2026-12-20
+  ruling: no `java.lang.reflect.Proxy` under TeaVM, so it is not available on
+  JVM builds either); mod_lint flags any `luajava.createProxy` as an error.
 - `mobs/Draugr.png`, `mobs/Termit*.png` etc. textures flagged by the linter
   as "file not found" are generated-atlas names — not missing content.
 
@@ -58,6 +58,9 @@ TARGETS=Remixed_RPG bash /path/to/remixed-dungeon/tools/mod_levels_test.sh
 - 2026-10-16: parked branch `parked-migration-e33ea8f` (createProxy →
   itemSelector) — superseded 2026-12-20 when createProxy was verified
   working; kept for reference, do not merge blindly.
+- 2026-12-20: createProxy → `LuaWndBagListener` closure constructor (both
+  `Functions.lua` call sites) — createProxy was retired engine-wide the same
+  day.
 - 2026-12-12/13: `WndInfoItem` stale bindClass dropped (engine r6b moved it
   to lua), `getElementCoef(nil)` neutral-coefs fix, kind-string buff parity
   (engine 1288 gate).
